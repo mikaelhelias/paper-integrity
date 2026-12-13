@@ -1,0 +1,297 @@
+{
+ "about": "Reagent vendors' web sites. access: open = robots.txt admits general crawlers to product pages and the terms that were read have no clause on automated access; unread = robots.txt admits them, terms not read or not found; forbidden = the terms forbid automated access; blocked = the site turns automated clients away. Terms change: read them again before a large crawl. pages, images, not_images: regular expressions on URLs. lists: pages that list products, for sites without sitemaps (read from root on). larger: replacements that turn a preview's URL into the largest version's.",
+ "checked": "2026-12-12",
+ "sites": {
+  "thermofisher": {
+   "hosts": ["www.thermofisher.com"],
+   "access": "open",
+   "terms": "https://www.thermofisher.com/us/en/home/global/terms-of-use.html",
+   "sitemaps": ["https://www.thermofisher.com/antibody/sitemap-AntibodiesIndex.xml"],
+   "pages": "/antibody/product/",
+   "images": "/antibody/images/\\d+/",
+   "not_images": "/antibody/images/\\d+/tfs_\\d+",
+   "larger": [["/antibody/images/\\d+/", "/antibody/images/650/"]]
+  },
+  "bioss": {
+   "hosts": ["www.biossusa.com", "cdn.shopify.com"],
+   "access": "open",
+   "terms": "https://www.biossusa.com/policies/terms-of-service",
+   "pages": "/products/"
+  },
+  "genetex": {
+   "hosts": ["www.genetex.com"],
+   "access": "open",
+   "terms": "https://www.genetex.com/Home/terms-conditions",
+   "delay": 3,
+   "pages": "/Product/Detail/",
+   "images": "/prouct_img/",
+   "larger": [["/prouct_img/[a-z]+/", "/prouct_img/normal/"]]
+  },
+  "proteintech": {
+   "hosts": ["www.ptglab.com"],
+   "access": "open",
+   "terms": "https://www.ptglab.com/terms-of-use/",
+   "note": "no clause on automated access; reproducing product images needs permission",
+   "pages": "/products/"
+  },
+  "proteogenix": {
+   "hosts": ["www.proteogenix.science"],
+   "access": "open",
+   "terms": "https://www.proteogenix.science/terms-of-use/",
+   "note": "no clause on automated access; copying pictures is prohibited",
+   "pages": "/product/"
+  },
+  "origene": {
+   "hosts": ["www.origene.com"],
+   "access": "forbidden",
+   "note": "its terms forbid downloading or copying its databases",
+   "terms": "https://www.origene.com/about-us/legal-notices-terms-and-conditions",
+   "delay": 10
+  },
+  "gbiosciences": {"hosts": ["www.gbiosciences.com"], "access": "unread", "note": "robots.txt reserves rights on text and data mining"},
+  "huabio": {
+   "hosts": ["www.huabio.com"],
+   "access": "forbidden",
+   "note": "its terms forbid crawling and scraping",
+   "terms": "https://www.huabio.com/pages/terms-of-service"
+  },
+  "cellsignal": {
+   "hosts": ["www.cellsignal.com"],
+   "access": "forbidden",
+   "note": "its terms forbid tools other than its own search and downloading the catalogue",
+   "terms": "https://www.cellsignal.com/legal/terms-and-conditions/website-terms-of-use"
+  },
+  "affinity": {"hosts": ["www.affbiotech.com"], "access": "unread"},
+  "cusabio": {"hosts": ["www.cusabio.com"], "access": "unread"},
+  "elabscience": {
+   "hosts": ["www.elabscience.com"],
+   "access": "forbidden",
+   "note": "its terms forbid robots, text and data mining",
+   "terms": "https://www.elabscience.com/treaty-terms"
+  },
+  "abclonal": {"hosts": ["www.abclonal.com"], "access": "unread"},
+  "sysy": {
+   "hosts": ["www.sysy.com"],
+   "access": "open",
+   "terms": "https://www.sysy.com/footer/order-info/terms-and-conditions",
+   "root": "https://www.sysy.com/product/list?type%5B%5D=Antibody&antibodyType=primary",
+   "lists": "/product/list\\?.*page=\\d+",
+   "pages": "/product/\\w*\\d",
+   "images": "/products/[\\w-]+/image-thumb",
+   "larger": [["/(image-thumb__\\d+__)[\\w-]+/", "/\\1application-full/"]]
+  },
+  "bio-rad-antibodies": {"hosts": ["www.bio-rad-antibodies.com"], "access": "unread"},
+  "antibodies-online": {
+   "hosts": ["www.antibodies-online.com"],
+   "access": "open",
+   "terms": "https://www.antibodies-online.com/terms/",
+   "note": "a shop for many makers; images are offered at 800 pixels at most",
+   "delay": 2,
+   "pages": "/antibody/\\d+/",
+   "images": "/media/\\d+/validation/.*_abimg\\d+",
+   "larger": [["_aspect_\\d+x\\d+_", "_aspect_800x600_"], ["%2B", "+"]]
+  },
+  "rockland": {
+   "hosts": ["www.rockland.com"],
+   "access": "open",
+   "terms": "https://www.rockland.com/terms-and-conditions/",
+   "pages": "/categories/(?:primary|secondary)-antibodies/.",
+   "images": "rocklandwebimagescdn\\.azureedge\\.net/webimages/"
+  },
+  "nsjbio": {
+   "hosts": ["www.nsjbio.com"],
+   "access": "open",
+   "terms": "https://www.nsjbio.com/terms.html",
+   "pages": "/tds/",
+   "images": "/plp/all_image/img-",
+   "larger": [["/plp/(?:thumb_image|abx_large_image/photo)/", "/plp/all_image/"], ["\\?v=\\d+.*$", ""]]
+  },
+  "covalab": {
+   "hosts": ["www.covalab.com"],
+   "access": "open",
+   "terms": "https://www.covalab.com/legal-notice",
+   "note": "downloads allowed for personal, non-commercial use",
+   "pages": "/p/.*antibody",
+   "images": "/media/catalog/product/"
+  },
+  "antibodiesinc": {
+   "hosts": ["www.antibodiesinc.com"],
+   "access": "open", "note": "answers HTTP 429 after about one page",
+   "terms": "https://www.antibodiesinc.com/pages/terms-and-conditions",
+   "pages": "/products/",
+   "images": "/cdn/shop/(?:products|files)/",
+   "larger": [["_(?:\\d+x\\d*|x\\d+)(?:_crop_center)?(?=\\.\\w+(?:\\?|$))", ""]]
+  },
+  "mybiosource": {
+   "hosts": ["www.mybiosource.com"],
+   "access": "blocked", "note": "robots.txt of its image host admits no crawlers",
+   "terms": "https://www.mybiosource.com/terms-conditions",
+   "pages": "-antibody/",
+   "images": "/tds/protocol_images/"
+  },
+  "leadingbiology": {
+   "hosts": ["www.leadingbiology.com"],
+   "access": "open",
+   "terms": "https://www.leadingbiology.com/article-1184.html",
+   "root": "https://www.leadingbiology.com/category-1.html",
+   "lists": "/category-\\d+",
+   "pages": "/goods-\\d+",
+   "images": "/images/\\d{6}/goods_img/"
+  },
+  "enogene": {
+   "hosts": ["www.enogene.com"],
+   "access": "open",
+   "terms": "https://www.enogene.com/info/terms-and-conditions.html"
+  },
+  "leinco": {
+   "hosts": ["www.leinco.com"],
+   "access": "open",
+   "terms": "https://www.leinco.com/terms/"
+  },
+  "agrisera": {
+   "hosts": ["www.agrisera.com"],
+   "access": "open",
+   "terms": "https://www.agrisera.com/cgi-bin/ibutik/AIR_ibutik.fcgi?funk=view_contract&id=1",
+   "pages": "/en/artiklar/[^/]+\\.html", "images": "/bilder/artiklar/(?!liten/)", "larger": [["\\?.*$", ""]]
+  },
+  "badrilla": {
+   "hosts": ["badrilla.com"],
+   "access": "open",
+   "terms": "https://badrilla.com/terms-and-condition/",
+   "pages": "/product/"
+  },
+  "biomatik": {
+   "hosts": ["biomatik.com"],
+   "access": "open",
+   "terms": "https://biomatik.com/pages/terms-and-conditions",
+   "note": "answers HTTP 429 after about one page",
+   "pages": "/products/.*antibod"
+  },
+  "abeomics": {
+   "hosts": ["www.abeomics.com"],
+   "access": "open",
+   "terms": "https://www.abeomics.com/legal"
+  },
+  "enzo": {
+   "hosts": ["www.enzo.com"],
+   "access": "open",
+   "terms": "https://www.enzo.com/legal/disclaimer/",
+   "pages": "/product/.*(?:antibody|[mp]ab)"
+  },
+  "raybiotech": {
+   "hosts": ["www.raybiotech.com"],
+   "access": "open",
+   "pages": "antibod"
+  },
+  "immunoway": {
+   "hosts": ["www.immunoway.com"],
+   "access": "forbidden",
+   "terms": "https://www.immunoway.com/shows/201/35.html",
+   "note": "its terms forbid automated access"
+  },
+  "bicell": {
+   "hosts": ["bicellscientific.com"],
+   "access": "forbidden",
+   "terms": "https://bicellscientific.com/use-terms/",
+   "note": "its terms forbid robots and spiders"
+  },
+  "stjohnslabs": {
+   "hosts": ["stjohnslabs.com"],
+   "access": "forbidden",
+   "note": "its terms forbid using its photographs separately from the text",
+   "terms": "https://stjohnslabs.com/terms-and-conditions/"
+  },
+  "biorbyt": {
+   "hosts": ["www.biorbyt.com"],
+   "access": "forbidden",
+   "note": "its terms forbid crawlers and scraping tools",
+   "terms": "https://www.biorbyt.com/terms-of-use"
+  },
+  "nordicmubio": {
+   "hosts": ["www.nordicmubio.com"],
+   "access": "forbidden",
+   "note": "its terms forbid robots and scrapers",
+   "terms": "https://www.nordicmubio.com/disclaimer"
+  },
+  "exalpha": {
+   "hosts": ["www.exalpha.com"],
+   "access": "forbidden",
+   "note": "its terms forbid robots and scrapers",
+   "terms": "https://www.exalpha.com/terms-and-conditions"
+  },
+  "everest": {
+   "hosts": ["everestbiotech.com"],
+   "access": "forbidden",
+   "note": "its terms forbid robots and scrapers",
+   "terms": "https://everestbiotech.com/terms/"
+  },
+  "absoluteantibody": {
+   "hosts": ["absoluteantibody.com"],
+   "access": "forbidden",
+   "note": "its terms forbid robots and scrapers",
+   "terms": "https://absoluteantibody.com/terms-and-conditions/"
+  },
+  "assaygenie": {
+   "hosts": ["www.assaygenie.com"],
+   "access": "blocked",
+   "note": "the site answers automated clients with HTTP 403"
+  },
+  "abbiotec": {
+   "hosts": ["www.abbiotec.com"],
+   "access": "blocked",
+   "note": "the site answers automated clients with HTTP 403"
+  },
+  "lsbio": {
+   "hosts": ["www.lsbio.com"],
+   "access": "forbidden",
+   "note": "its terms forbid robots, scrapers and data mining",
+   "terms": "https://www.lsbio.com/terms-and-conditions"
+  },
+  "boster": {
+   "hosts": ["www.bosterbio.com"],
+   "access": "forbidden",
+   "note": "its terms forbid access by automated means",
+   "terms": "https://www.bosterbio.com/terms-of-service"
+  },
+  "antibodies-com": {
+   "hosts": ["www.antibodies.com"],
+   "access": "forbidden",
+   "note": "its terms forbid bots and scraping",
+   "terms": "https://www.antibodies.com/legal/terms-and-conditions"
+  },
+  "biolegend": {
+   "hosts": ["www.biolegend.com"],
+   "access": "unread"
+  },
+  "abnova": {
+   "hosts": ["www.abnova.com"],
+   "access": "blocked",
+   "note": "the site answers automated clients with HTTP 403"
+  },
+  "abcam": {
+   "hosts": ["www.abcam.com"],
+   "access": "blocked",
+   "note": "the site does not answer automated clients (requests time out)"
+  },
+  "novus": {
+   "hosts": ["www.novusbio.com"],
+   "access": "blocked",
+   "note": "the site does not answer automated clients (requests time out)"
+  },
+  "rndsystems": {
+   "hosts": ["www.rndsystems.com"],
+   "access": "blocked",
+   "note": "the site does not answer automated clients (requests time out)"
+  },
+  "sigmaaldrich": {
+   "hosts": ["www.sigmaaldrich.com"],
+   "access": "blocked",
+   "note": "the site does not answer automated clients (requests time out)"
+  },
+  "santacruz": {
+   "hosts": ["www.scbt.com"],
+   "access": "blocked",
+   "note": "the site answers automated clients with a challenge page"
+  }
+ }
+}

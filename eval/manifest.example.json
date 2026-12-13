@@ -1,0 +1,13 @@
+[
+  {
+    "path": "papers/example_flagged.pdf",
+    "label": "flagged",
+    "discipline": "biomedicine",
+    "expected_categories": ["image_duplication", "misidentified_cell_line"]
+  },
+  {
+    "path": "papers/example_clean.pdf",
+    "label": "clean",
+    "discipline": "computer_science"
+  }
+]

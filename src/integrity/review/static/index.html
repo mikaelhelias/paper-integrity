@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrity review</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <h1>Integrity review</h1>
+  <span class="counts" id="counts"></span>
+  <span class="spacer"></span>
+  <button id="cal-button" class="pill-button" title="Precision and allowlist suggestions from your verdicts">Calibration</button>
+  <button id="index-button" class="pill-button" hidden title="Local reference index">Reference index</button>
+  <button id="help-button" class="pill-button" title="Keyboard shortcuts (?)">Shortcuts <kbd>?</kbd></button>
+</header>
+<main>
+  <section id="queue" aria-label="Papers">
+    <div class="filters">
+      <div class="row">
+        <input id="search" type="search" placeholder="Search title, file or identifier   ( / )" aria-label="Search papers">
+        <select id="sort" aria-label="Sort papers">
+          <option value="priority">Priority</option>
+          <option value="opinion">Second opinion</option>
+          <option value="citations">Citations</option>
+          <option value="impact">Journal 2-yr IF</option>
+          <option value="findings">Most findings</option>
+          <option value="recent">Recently checked</option>
+          <option value="title">Title</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="seg" id="status" role="group" aria-label="Review status">
+          <button data-v="todo" class="on">To review</button>
+          <button data-v="done">Reviewed</button>
+          <button data-v="confirmed">Confirmed</button>
+          <button data-v="all">All</button>
+        </div>
+        <button id="filters-toggle" class="chip" aria-expanded="false">Filters</button>
+      </div>
+      <div class="row" id="triage-toggles">
+        <button id="needs-review-toggle" class="chip" title="Hide papers whose findings are all INFO, allowed reuse, or dismissed by second opinion">Needs review only</button>
+        <button id="auto-advance-toggle" class="chip" title="After saving a verdict, jump automatically to the next unreviewed finding or paper">Auto-advance</button>
+      </div>
+      <div id="more-filters">
+        <div class="row" id="priority-chips"><span class="label">Priority</span></div>
+        <div class="row" id="kind-chips"><span class="label">Kind of finding</span></div>
+      </div>
+    </div>
+    <div id="list" role="listbox" aria-label="Papers"></div>
+  </section>
+  <section id="detail"><div class="empty">Select a paper.</div></section>
+</main>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged view">
+  <div class="lb-top">
+    <span id="lb-caption"></span>
+    <span class="spacer"></span>
+    <button id="lb-fit" class="on" title="Fit to window or show at full size">Fit</button>
+    <button id="lb-boost" title="Raise the contrast to see background edits">Boost contrast</button>
+    <button id="lb-close" title="Close (Esc)">Close</button>
+  </div>
+  <div class="lb-body fit" id="lb-body"></div>
+</div>
+
+<dialog id="help" aria-labelledby="help-title">
+  <h2 id="help-title">Keyboard shortcuts</h2>
+  <table>
+    <tr><td><kbd>n</kbd> / <kbd>p</kbd></td><td>Next / previous paper in the list</td></tr>
+    <tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>Next / previous finding</td></tr>
+    <tr><td><kbd>]</kbd> / <kbd>[</kbd></td><td>Next / previous image pair of the finding</td></tr>
+    <tr><td><kbd>f</kbd></td><td>Flicker between the two images of a pair (a copy stands still)</td></tr>
+    <tr><td><kbd>t</kbd></td><td>Show the second image as printed, or turned to match the first</td></tr>
+    <tr><td><kbd>b</kbd></td><td>Boost contrast (backgrounds, faint bands)</td></tr>
+    <tr><td><kbd>v</kbd></td><td>Enlarge the evidence</td></tr>
+    <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>0</kbd></td><td>Problem confirmed · Benign · False positive · Clear</td></tr>
+    <tr><td><kbd>/</kbd></td><td>Search papers</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Close the enlarged view</td></tr>
+  </table>
+  <div class="dialog-actions"><span class="spacer"></span><button class="btn" id="help-close">Close</button></div>
+</dialog>
+
+<dialog id="cal-dialog" aria-labelledby="cal-title">
+  <h2 id="cal-title">Verdict calibration</h2>
+  <div id="cal-summary" class="hint">Loading…</div>
+  <div id="cal-body"></div>
+  <div class="dialog-actions">
+    <button class="btn" id="cal-download" hidden>Download allowlist (.json)</button>
+    <span class="spacer"></span>
+    <button class="btn" id="cal-close">Close</button>
+  </div>
+  <div class="hint">Precision is computed from your saved verdicts: confirmed / (confirmed + false positive). Benign verdicts are tracked separately. Pass the downloaded allowlist with <code>--allowlist FILE</code>.</div>
+</dialog>
+
+<dialog id="index-dialog" aria-labelledby="index-title">
+  <h2 id="index-title">Reference index</h2>
+  <dl id="index-facts"></dl>
+  <div id="index-progress" hidden>
+    <div class="progress-line"><div id="index-bar"></div></div>
+    <div class="hint" id="index-progress-text"></div>
+  </div>
+  <div class="hint" id="index-message"></div>
+  <label class="switch"><input type="checkbox" id="index-auto"> Update automatically (checks weekly for a new OpenAlex snapshot and downloads only what changed)</label>
+  <div class="dialog-actions">
+    <button class="btn" id="index-check">Check for update</button>
+    <button class="btn" id="index-update">Update now</button>
+    <button class="btn" id="index-stop" hidden>Stop</button>
+    <span class="spacer"></span>
+    <button class="btn" id="index-close">Close</button>
+  </div>
+  <div class="hint">The index is a local copy of the OpenAlex works snapshot (CC0), used to check references without sending them anywhere. A first build reads about 675 GB and takes several hours; an update reads only the new parts.</div>
+</dialog>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

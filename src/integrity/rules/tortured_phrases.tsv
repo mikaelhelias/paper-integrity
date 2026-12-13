@@ -1,0 +1,75 @@
+# Seed list of tortured phrases: paraphrasing-tool substitutions for established terms.
+# Format: tortured phrase<TAB>established term. Lines starting with # are ignored.
+# Matching ignores case and punctuation, and accepts a plural on the last word.
+# A larger list can be added at run time with --phrases FILE (same format).
+counterfeit consciousness	artificial intelligence
+man-made consciousness	artificial intelligence
+human-made consciousness	artificial intelligence
+fake neural organization	artificial neural network
+counterfeit neural organization	artificial neural network
+counterfeit neural system	artificial neural network
+profound neural organization	deep neural network
+neural organization	neural network
+repetitive neural organization	recurrent neural network
+long transient memory	long short-term memory
+colossal information	big data
+huge information	big data
+enormous information	big data
+irregular woodland	random forest
+irregular backwoods	random forest
+arbitrary woodland	random forest
+arbitrary timberland	random forest
+choice tree	decision tree
+choice emotionally supportive network	decision support system
+bolster vector machine	support vector machine
+backing vector machine	support vector machine
+k-closest neighbor	k-nearest neighbour
+gullible bayes	naive Bayes
+calculated relapse	logistic regression
+straight relapse	linear regression
+mean square mistake	mean square error
+mean squared mistake	mean squared error
+root mean square mistake	root mean square error
+mean outright mistake	mean absolute error
+slope plummet	gradient descent
+angle plummet	gradient descent
+fluffy rationale	fuzzy logic
+hereditary calculation	genetic algorithm
+molecule swarm streamlining	particle swarm optimisation
+molecule swarm enhancement	particle swarm optimisation
+subterranean insect state	ant colony
+common language preparing	natural language processing
+characteristic language handling	natural language processing
+pc vision	computer vision
+picture acknowledgment	image recognition
+facial acknowledgment	facial recognition
+discourse acknowledgment	speech recognition
+picture handling	image processing
+flag preparing	signal processing
+flag handling	signal processing
+flag to commotion	signal to noise
+remote sensor organize	wireless sensor network
+remote sensor arrange	wireless sensor network
+cloud figuring	cloud computing
+haze figuring	fog computing
+edge figuring	edge computing
+web of things	internet of things
+irregular access memory	random access memory
+parallel characterization	binary classification
+worldwide situating framework	global positioning system
+vitality utilization	energy consumption
+vitality productivity	energy efficiency
+leftover vitality	residual energy
+environmentally friendly power	renewable energy
+sun based vitality	solar energy
+ozone harming substance	greenhouse gas
+an unnatural weather change	global warming
+earth-wide temperature boost	global warming
+bosom peril	breast cancer
+bosom malignant growth	breast cancer
+lung malignant growth	lung cancer
+prostate malignant growth	prostate cancer
+colorectal malignant growth	colorectal cancer
+kidney disappointment	kidney failure
+heart disappointment	heart failure
+circulatory strain	blood pressure
