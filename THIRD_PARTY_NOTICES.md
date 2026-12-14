@@ -1,3 +1,20 @@
+# Third-party data and models
+
+## Bundled data: misidentified cell lines
+
+`src/integrity/rules/misidentified_cell_lines.tsv` is adapted from
+[Cellosaurus](https://www.cellosaurus.org), which is licensed under the
+[Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/)
+(CC BY 4.0). The file is a selection of cell lines whose Cellosaurus record
+reports a "Problematic cell line" comment. For each line, it summarises the
+claimed origin and the authentic identity in its own words, adds alternative
+spellings of the name, and gives the accession of the record it was taken from.
+Cellosaurus does not endorse this software.
+
+Cellosaurus asks users to cite: Bairoch A. The Cellosaurus, a cell line
+knowledge resource. *J. Biomol. Tech.* 29:25-38 (2018).
+doi:[10.7171/jbt.18-2902-002](https://doi.org/10.7171/jbt.18-2902-002).
+
 # Optional resources
 
 The source tree and Python package exclude the following data and models.

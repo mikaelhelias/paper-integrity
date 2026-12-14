@@ -53,7 +53,7 @@ const CHECK = {
   reference_citation_concentration: "A very large share of resolved references share the same first author; check whether this is a narrow follow-up study or unusual citation stacking.",
   ai_image_metadata: "The image file says it was made or edited by an AI tool. Is that disclosed in the paper?",
   content_credentials: "The image carries content credentials; read what they say about how it was made.",
-  misidentified_cell_line: "This cell line is listed in the ICLAC Register of Misidentified Cell Lines. Does the paper rely on its claimed tissue of origin without acknowledging contamination or authenticating the stock?",
+  misidentified_cell_line: "Cellosaurus records this cell line as misidentified or contaminated (it is in the ICLAC Register). Does the paper rely on its claimed tissue of origin without acknowledging contamination or authenticating the stock?",
   reagent_sequence_error: "Verify the listed PCR primer, siRNA or shRNA sequence against NCBI BLAST and check whether sequences were copied between rows or targets.",
   provenance_anomaly: "Check the manuscript's contact email and PDF metadata timestamps for editing or provenance irregularities.",
   provenance_cluster: "Multiple unrelated papers in this collection share the same hidden metadata author name, which does not appear in their visible author lists.",
@@ -997,7 +997,10 @@ function renderCellLine(f) {
   const facts = [
     ["Cell line", d.cell_line || "–"],
     ["Claimed origin", d.claimed_origin || "–"],
-    ["ICLAC authentic identity", d.authentic_origin || "–"],
+    ["Authentic identity", d.authentic_origin || "–"],
+    ["Cellosaurus", /^CVCL_[A-Z0-9]+$/.test(d.cellosaurus || "")
+      ? el("a", { href: "https://www.cellosaurus.org/" + d.cellosaurus, target: "_blank", rel: "noopener noreferrer" }, d.cellosaurus)
+      : "–"],
     ["Occurrences", String(d.occurrences || 1)],
     ["Identity problem stated in the paper", d.acknowledged ? "Yes (downgraded to info)" : "No"],
   ];

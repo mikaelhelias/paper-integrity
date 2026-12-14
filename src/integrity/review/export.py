@@ -39,7 +39,9 @@ def _finding_details_lines(finding: dict[str, Any]) -> list[str]:
         if d.get("claimed_origin"):
             lines.append(f"- **Claimed origin:** {d['claimed_origin']}")
         if d.get("authentic_origin"):
-            lines.append(f"- **ICLAC authentic identity:** {d['authentic_origin']}")
+            lines.append(f"- **Authentic identity:** {d['authentic_origin']}")
+        if d.get("cellosaurus"):
+            lines.append(f"- **Cellosaurus:** {d['cellosaurus']}")
     elif cat == "statistical_inconsistency":
         if d.get("reported_p") is not None and d.get("computed_p") is not None:
             lines.append(f"- **Reported vs. computed p-value:** `p {d.get('operator', '=')} {d['reported_p']}` vs. computed `p ≈ {d['computed_p']}`")

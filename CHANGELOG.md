@@ -23,6 +23,7 @@ All notable changes to `integrity` are documented in this file.
 - **Duplicate images**: commands warn when the filter for charts, plots and schematics is off because the learned-feature model or onnxruntime is missing, and each report records whether it was on (`drawing_filter` in the tool status).
 - **Duplicate images**: colour keys of plots and heat maps are left out also when they run in steps, have a frame, or lie on their side.
 - **Cell lines**: HCT-8, TAD-2 and JHU-011 (no recorded problem) and HNE-1 and CNE-2Z (suspected, not registered) removed from the list. Only a statement that the line is misidentified lowers a finding; "authenticated by STR profiling" no longer does. Look-alikes such as `NF-KB`, `CHO-K1`, `WISH` staining, `BTB` domains and primer ends are not matched.
+- **Cell lines**: the bundled list is now taken from Cellosaurus (CC BY 4.0) and credited in `THIRD_PARTY_NOTICES.md`; each entry names its Cellosaurus record, which findings, exports and the review view show. BT-B is given its recorded claimed origin (urinary bladder carcinoma, not breast).
 - **PubPeer**: refused requests are repeated, and unanswered DOIs give a warning; `integrity curate` marks them `lookup_failed` instead of `unreported`.
 - The DOI of JATS XML files is read from the file's own DOI field.
 - **Titles of PDF files**: the title field is used only when the first page prints that title; otherwise the title is read from the page. Publishers' file names and titles left over from another article are no longer taken.

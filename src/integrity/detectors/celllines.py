@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Detect known misidentified or cross-contaminated cell lines (ICLAC Register).
+"""Detect known misidentified or cross-contaminated cell lines (list taken from Cellosaurus).
 
 Matches cell-line names in body text (never in the reference list) when biomedical
 cell-culture context is present, and downgrades a line to INFO if the paper itself states
@@ -39,7 +39,7 @@ _ADDRESS_AFTER = re.compile(r"^\s*(?:,\s*(?:USA|US|United\s+States|\d{5})\b|\d{5
 
 
 def _strict_match_valid(text: str, start: int, end: int) -> bool:
-    """Short/ambiguous ICLAC aliases (e.g. 'FL', 'KB', 'M14', 'WISH') must not be file sizes
+    """Short/ambiguous cell-line names (e.g. 'FL', 'KB', 'M14', 'WISH') must not be file sizes
     ('105267 KB'), US state abbreviations ('Miami, FL, USA'), or far from cell-line wording."""
     before = text[max(0, start - 20):start]
     after = text[end:min(len(text), end + 24)]
@@ -234,6 +234,7 @@ def detect(doc: Document, rules: Rules) -> list[Finding]:
                     "cell_line": entry.name,
                     "claimed_origin": entry.claimed,
                     "authentic_origin": entry.authentic,
+                    "cellosaurus": entry.cellosaurus,
                     "occurrences": count,
                     "acknowledged": acknowledged,
                 },

@@ -739,12 +739,12 @@ def _finding_operator(finding: dict[str, Any]) -> str:
             names = [str(item.get("name") or item.get("cell_line") or "") for item in lines if isinstance(item, dict)]
             names = [n for n in names if n]
             if names:
-                return f"ICLAC misidentified ({len(names)}): {', '.join(names[:5])}"
+                return f"Misidentified cell lines ({len(names)}): {', '.join(names[:5])}"
         name = d.get("cell_line") or d.get("name") or ""
         auth = d.get("authentic_origin") or ""
         if name and auth:
             return f"{name} -> {auth}"
-        return name or "ICLAC misidentified cell line"
+        return name or "Misidentified cell line"
     if cat == "reagent_sequence_error":
         kind = str(d.get("kind") or "").replace("_", " ").strip()
         return kind.capitalize() if kind else "Nucleotide primer/reagent error"
@@ -845,12 +845,14 @@ def _finding_specifics(finding: dict[str, Any]) -> list[str]:
                     nm = item.get("name") or item.get("cell_line") or "?"
                     cl = item.get("claimed_origin") or "?"
                     au = item.get("authentic_origin") or "?"
-                    out.append(f"{nm}: claimed '{cl}' -> ICLAC authentic identity '{au}'")
+                    out.append(f"{nm}: claimed '{cl}' -> authentic identity '{au}'")
         else:
             if d.get("claimed_origin"):
                 out.append(f"Claimed origin: {d['claimed_origin']}")
             if d.get("authentic_origin"):
-                out.append(f"ICLAC authentic identity: {d['authentic_origin']}")
+                out.append(f"Authentic identity: {d['authentic_origin']}")
+            if d.get("cellosaurus"):
+                out.append(f"Cellosaurus: {d['cellosaurus']}")
     elif cat == "provenance_cluster":
         if d.get("metadata_author"):
             out.append(f"Hidden PDF/DOCX metadata author: {d['metadata_author']}")

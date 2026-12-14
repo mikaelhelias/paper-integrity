@@ -1,85 +1,85 @@
-# Curated high-impact misidentified / cross-contaminated cell lines
-# Source: ICLAC Register of Misidentified Cell Lines
-# Format: name<TAB>claimed_origin<TAB>authentic_origin<TAB>case_sensitive<TAB>strict_local_context[<TAB>word the paper must contain]
-# Every entry has an ICLAC registration number in Cellosaurus (checked 2026-12-12). Lines that are only suspected
-# (HNE-1, CNE-2Z) or have no recorded problem (HCT-8, TAD-2, JHU-011) are left out.
-HEp-2	human laryngeal carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-KB	human oral epidermoid carcinoma	HeLa (human cervical adenocarcinoma)	1	1
-KB-3-1	human oral epidermoid carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-KB-V1	human oral epidermoid carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-Chang liver	normal human liver	HeLa (human cervical adenocarcinoma)	0	0
-WISH	normal human amnion	HeLa (human cervical adenocarcinoma)	1	1	amnio
-INT 407	human embryonic intestine	HeLa (human cervical adenocarcinoma)	0	0
-Intestine 407	human embryonic intestine	HeLa (human cervical adenocarcinoma)	0	0
-Int-407	human embryonic intestine	HeLa (human cervical adenocarcinoma)	0	0
-BEL-7402	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-BEL-7404	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-SMMC-7721	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-QGY-7701	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-QGY-7703	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-L-02	normal human liver (L02/HL-7702)	HeLa (human cervical adenocarcinoma)	1	1
-LO2	normal human liver (L02/HL-7702)	HeLa (human cervical adenocarcinoma)	1	1
-L02	normal human liver (L02/HL-7702)	HeLa (human cervical adenocarcinoma)	1	1
-HL-7702	normal human liver	HeLa (human cervical adenocarcinoma)	0	0
-BGC-823	human gastric adenocarcinoma	HeLa (human cervical adenocarcinoma)	0	0
-MGC-803	human gastric adenocarcinoma	HeLa / hybrid (cross-contaminated)	0	0
-SGC-7901	human gastric adenocarcinoma	HeLa (human cervical adenocarcinoma)	0	0
-MKN-28	human gastric adenocarcinoma	MKN-74 (human gastric adenocarcinoma)	0	0
-CNE-1	human nasopharyngeal carcinoma	HeLa / hybrid (cross-contaminated)	0	0
-CNE-2	human nasopharyngeal carcinoma	HeLa / hybrid (cross-contaminated)	0	0
-HONE-1	human nasopharyngeal carcinoma	HeLa / hybrid (cross-contaminated)	0	0
-SUNE-1	human nasopharyngeal carcinoma	HeLa / hybrid (cross-contaminated)	0	0
-5-8F	human nasopharyngeal carcinoma	HeLa / hybrid (cross-contaminated)	1	1
-6-10B	human nasopharyngeal carcinoma	HeLa / hybrid (cross-contaminated)	1	1
-ACC-2	human adenoid cystic carcinoma	HeLa (human cervical adenocarcinoma)	1	1	adenoid
-ACC-3	human adenoid cystic carcinoma	HeLa (human cervical adenocarcinoma)	1	1	adenoid
-ACC-M	human adenoid cystic carcinoma	HeLa (human cervical adenocarcinoma)	1	1	adenoid
-Tca-8113	human tongue squamous cell carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-EC9706	human esophageal squamous cell carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-EC109	human esophageal squamous cell carcinoma	HeLa in some stocks (human cervical adenocarcinoma)	0	0
-Eca-109	human esophageal squamous cell carcinoma	HeLa in some stocks (human cervical adenocarcinoma)	0	0
-HO-8910	human ovarian carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-HO-8910PM	human ovarian carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-Bcap-37	human breast carcinoma	HeLa (human cervical adenocarcinoma)	0	0
-SPC-A-1	human lung adenocarcinoma	HeLa (human cervical adenocarcinoma)	0	0
-SPC-A1	human lung adenocarcinoma	HeLa (human cervical adenocarcinoma)	0	0
-ECV304	human umbilical vein endothelial cell	T-24 (human bladder carcinoma)	0	0
-ECV-304	human umbilical vein endothelial cell	T-24 (human bladder carcinoma)	0	0
-EJ-1	human bladder carcinoma	T-24 (human bladder carcinoma)	0	0
-MGH-U1	human bladder carcinoma	T-24 (human bladder carcinoma)	0	0
-MDA-MB-435	human breast carcinoma	M14 (human melanoma)	0	0
-MDA-MB-435S	human breast carcinoma	M14 (human melanoma)	0	0
-MDA-N	human breast carcinoma	M14 (human melanoma)	1	1
-NCI/ADR-RES	human breast carcinoma	OVCAR-8 (human ovarian carcinoma)	0	0
-NCI-ADR-RES	human breast carcinoma	OVCAR-8 (human ovarian carcinoma)	0	0
-MCF-7/AdrR	human breast carcinoma	OVCAR-8 (human ovarian carcinoma)	0	0
-KPL-1	human breast carcinoma	MCF-7 (human breast carcinoma)	0	0
-BT-B	human breast carcinoma	HeLa (human cervical adenocarcinoma)	1	1	bt-b
-HBL-100	normal human breast epithelial	Y-chromosome-positive SV40-transformed line	0	0
-U-373 MG	human glioblastoma (historical stock)	U-251 MG (human glioblastoma)	0	0
-U-118 MG	human glioblastoma	U-138 MG (human glioblastoma)	0	0
-TE-7	human esophageal adenocarcinoma	TE-2 / TE-3 / TE-12 / TE-13 (squamous carcinoma)	1	1
-SEG-1	human esophageal adenocarcinoma	H460 (human lung large cell carcinoma)	1	1
-BIC-1	human esophageal adenocarcinoma	SW620 (human colorectal adenocarcinoma)	1	1
-RGC-5	rat retinal ganglion cell	661W (mouse cone photoreceptor)	0	0
-Girardi heart	human heart	HeLa (human cervical adenocarcinoma)	0	0
-AV3	human amnion	HeLa (human cervical adenocarcinoma)	1	1	amnio
-L132	human embryonic lung	HeLa (human cervical adenocarcinoma)	1	1
-L-132	human embryonic lung	HeLa (human cervical adenocarcinoma)	1	1
-NCTC 2544	human skin keratinocyte	HeLa (human cervical adenocarcinoma)	0	0
-D98	human sternal marrow	HeLa (human cervical adenocarcinoma)	1	1
-FL	human amnion	HeLa (human cervical adenocarcinoma)	1	1	amnio
-KU-7	human bladder carcinoma	HeLa (human cervical adenocarcinoma)	1	1
-WiDr	human colon adenocarcinoma	HT-29 (human colon adenocarcinoma)	0	0
-SW-527	human breast carcinoma	SW-480 (human colon adenocarcinoma)	0	0
-SW527	human breast carcinoma	SW-480 (human colon adenocarcinoma)	0	0
-NPA87	human papillary thyroid carcinoma	M14 / MDA-MB-435 (human melanoma)	0	0
-ARO81	human anaplastic thyroid carcinoma	HT-29 (human colon adenocarcinoma)	0	0
-DRO90	human anaplastic thyroid carcinoma	A-375 (human melanoma)	0	0
-KAT-4	human anaplastic thyroid carcinoma	HT-29 (human colon adenocarcinoma)	0	0
-KAT-10	human papillary thyroid carcinoma	HT-29 (human colon adenocarcinoma)	0	0
-BHP 2-7	human papillary thyroid carcinoma	TPC-1 (human papillary thyroid carcinoma)	0	0
-BHP 10-3	human papillary thyroid carcinoma	TPC-1 (human papillary thyroid carcinoma)	0	0
-K1	human papillary thyroid carcinoma	GLAG-66 (human papillary thyroid carcinoma)	1	1	thyroid
-MRO87	human follicular thyroid carcinoma	HT-29 (human colon adenocarcinoma)	0	0
-RPMI-6666	human Hodgkin lymphoma	EBV-transformed B-lymphoblastoid	0	0
+# Misidentified and cross-contaminated cell lines
+# Source: Cellosaurus (https://www.cellosaurus.org), licensed CC BY 4.0. Entries are selected and summarised from
+# each line's "Problematic cell line" comment; every entry is also registered by ICLAC, as Cellosaurus records.
+# Format: name<TAB>claimed_origin<TAB>authentic_origin<TAB>case_sensitive<TAB>strict_local_context<TAB>[word the paper must contain]<TAB>Cellosaurus accession
+# Lines that are only suspected (HNE-1, CNE-2Z) or have no recorded problem (HCT-8, TAD-2, JHU-011) are left out.
+HEp-2	human laryngeal carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_1906
+KB	human oral epidermal carcinoma	HeLa (human cervical adenocarcinoma)	1	1		CVCL_0372
+KB-3-1	subline of KB (human oral epidermal carcinoma)	HeLa (parent line KB is a HeLa derivative)	0	0		CVCL_2088
+KB-V1	subline of KB (human oral epidermal carcinoma)	HeLa (grandparent line KB is a HeLa derivative)	0	0		CVCL_2089
+Chang liver	normal human liver	HeLa (human cervical adenocarcinoma)	0	0		CVCL_0238
+WISH	normal human amnion	HeLa (human cervical adenocarcinoma)	1	1	amnio	CVCL_1909
+INT 407	human embryonic intestine	HeLa (human cervical adenocarcinoma)	0	0		CVCL_1907
+Intestine 407	human embryonic intestine	HeLa (human cervical adenocarcinoma)	0	0		CVCL_1907
+Int-407	human embryonic intestine	HeLa (human cervical adenocarcinoma)	0	0		CVCL_1907
+BEL-7402	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_5492
+BEL-7404	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_6568
+SMMC-7721	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_0534
+QGY-7701	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_6859
+QGY-7703	human hepatocellular carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_6715
+L-02	normal human fetal liver (L-02/HL-7702)	HeLa (human cervical adenocarcinoma)	1	1		CVCL_6926
+LO2	normal human fetal liver (L-02/HL-7702)	HeLa (human cervical adenocarcinoma)	1	1		CVCL_6926
+L02	normal human fetal liver (L-02/HL-7702)	HeLa (human cervical adenocarcinoma)	1	1		CVCL_6926
+HL-7702	normal human fetal liver	HeLa (human cervical adenocarcinoma)	0	0		CVCL_6926
+BGC-823	human gastric adenocarcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_3360
+MGC-803	human gastric mucinous adenocarcinoma	hybrid of HeLa and probably a gastric cancer cell	0	0		CVCL_5334
+SGC-7901	human gastric carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_0520
+MKN-28	human gastric adenocarcinoma	MKN74 (human gastric tubular adenocarcinoma)	0	0		CVCL_1416
+CNE-1	human nasopharyngeal carcinoma	hybrid of HeLa and a cell line of unknown origin	0	0		CVCL_6888
+CNE-2	human nasopharyngeal carcinoma	hybrid of HeLa and a cell line of unknown origin	0	0		CVCL_6889
+HONE-1	human nasopharyngeal carcinoma	probably a hybrid of HeLa and a cell of unknown origin	0	0		CVCL_8706
+SUNE-1	human nasopharyngeal carcinoma	hybrid of HeLa and a cell line of unknown origin	0	0		CVCL_6946
+5-8F	subline of SUNE-1 (human nasopharyngeal carcinoma)	hybrid of HeLa and a cell line of unknown origin	1	1		CVCL_C528
+6-10B	subline of SUNE-1 (human nasopharyngeal carcinoma)	hybrid of HeLa and a cell line of unknown origin	1	1		CVCL_C529
+ACC-2	human salivary gland adenoid cystic carcinoma	HeLa (human cervical adenocarcinoma)	1	1	adenoid	CVCL_6872
+ACC-3	human salivary gland adenoid cystic carcinoma	HeLa (human cervical adenocarcinoma)	1	1	adenoid	CVCL_6873
+ACC-M	subline of ACC-2 (human adenoid cystic carcinoma)	HeLa (parent line ACC-2 is a HeLa derivative)	1	1	adenoid	CVCL_6874
+Tca-8113	human tongue squamous cell carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_6851
+EC9706	human esophageal squamous cell carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_E307
+EC109	human esophageal squamous cell carcinoma	HeLa in some stocks (human cervical adenocarcinoma)	0	0		CVCL_6898
+Eca-109	human esophageal squamous cell carcinoma	HeLa in some stocks (human cervical adenocarcinoma)	0	0		CVCL_6898
+HO-8910	human ovarian serous cystadenocarcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_6868
+HO-8910PM	subline of HO-8910 (human ovarian carcinoma)	HeLa (parent line HO-8910 is a HeLa derivative)	0	0		CVCL_0310
+Bcap-37	human breast squamous cell carcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_0164
+SPC-A-1	human lung adenocarcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_6955
+SPC-A1	human lung adenocarcinoma	HeLa (human cervical adenocarcinoma)	0	0		CVCL_6955
+ECV304	normal human umbilical vein endothelial cells	T24 (human bladder carcinoma)	0	0		CVCL_2029
+ECV-304	normal human umbilical vein endothelial cells	T24 (human bladder carcinoma)	0	0		CVCL_2029
+EJ-1	human bladder carcinoma	T24 (human bladder carcinoma)	0	0		CVCL_2893
+MGH-U1	human bladder carcinoma	T24 (human bladder carcinoma)	0	0		CVCL_2443
+MDA-MB-435	human breast carcinoma	M14 (human amelanotic melanoma)	0	0		CVCL_0417
+MDA-MB-435S	subline of MDA-MB-435 (human breast carcinoma)	M14 (parent line MDA-MB-435 is an M14 derivative)	0	0		CVCL_0622
+MDA-N	subline of MDA-MB-435 (human breast carcinoma)	M14 (parent line MDA-MB-435 is an M14 derivative)	1	1		CVCL_1910
+NCI/ADR-RES	derivative of MCF-7 (human breast carcinoma)	OVCAR-8 (human ovarian serous adenocarcinoma)	0	0		CVCL_1452
+NCI-ADR-RES	derivative of MCF-7 (human breast carcinoma)	OVCAR-8 (human ovarian serous adenocarcinoma)	0	0		CVCL_1452
+MCF-7/AdrR	derivative of MCF-7 (human breast carcinoma)	OVCAR-8 (human ovarian serous adenocarcinoma)	0	0		CVCL_1452
+KPL-1	human breast carcinoma	MCF-7 (human breast carcinoma)	0	0		CVCL_2094
+BT-B	human urinary bladder carcinoma	HeLa (human cervical adenocarcinoma)	1	1	bt-b	CVCL_1858
+HBL-100	normal human breast epithelium (female donor)	not of the stated origin: carries a Y chromosome and SV40 sequences	0	0		CVCL_4362
+U-373 MG	human astrocytoma (U-373MG of Uppsala)	U-251MG (the distributed stock is not the original line)	0	0		CVCL_2219
+U-118 MG	human glioblastoma	U-138MG (human astrocytoma)	0	0		CVCL_0633
+TE-7	human esophageal adenocarcinoma	identical to TE-2, TE-3, TE-12 and TE-13 (human esophageal squamous cell carcinoma)	1	1		CVCL_9972
+SEG-1	human esophageal Barrett adenocarcinoma	NCI-H460 (human lung large cell carcinoma)	1	1		CVCL_8113
+BIC-1	human esophageal Barrett adenocarcinoma	SW480 or SW620 (human colon adenocarcinoma)	1	1		CVCL_8092
+RGC-5	rat retinal ganglion cell	mouse cells, probably 661W (disputed by the originator of 661W)	0	0		CVCL_4059
+Girardi heart	normal human heart	HeLa (human cervical adenocarcinoma)	0	0		CVCL_2254
+AV3	normal human amnion	HeLa (human cervical adenocarcinoma)	1	1	amnio	CVCL_1904
+L132	human embryonic lung	HeLa (human cervical adenocarcinoma)	1	1		CVCL_1908
+L-132	human embryonic lung	HeLa (human cervical adenocarcinoma)	1	1		CVCL_1908
+NCTC 2544	normal human skin epithelium	HeLa (human cervical adenocarcinoma)	0	0		CVCL_0461
+D98	human bone marrow (non-cancerous donor)	HeLa (human cervical adenocarcinoma)	1	1		CVCL_8188
+FL	normal human amnion	HeLa (human cervical adenocarcinoma)	1	1	amnio	CVCL_1905
+KU-7	human urinary bladder papillary carcinoma	HeLa (human cervical adenocarcinoma)	1	1		CVCL_4714
+WiDr	human rectosigmoid colon adenocarcinoma	HT-29 (human colon adenocarcinoma)	0	0		CVCL_2760
+SW-527	human metastatic breast carcinoma	SW480 (human colon adenocarcinoma)	0	0		CVCL_3799
+SW527	human metastatic breast carcinoma	SW480 (human colon adenocarcinoma)	0	0		CVCL_3799
+NPA87	human thyroid papillary carcinoma	M14 (human amelanotic melanoma)	0	0		CVCL_0467
+ARO81	human thyroid anaplastic carcinoma	HT-29 (human colon adenocarcinoma)	0	0		CVCL_0144
+DRO90	human thyroid anaplastic carcinoma	A-375 (human amelanotic melanoma)	0	0		CVCL_6286
+KAT-4	human thyroid anaplastic carcinoma	HT-29 (human colon adenocarcinoma)	0	0		CVCL_6304
+KAT-10	human thyroid papillary carcinoma	HT-29 (human colon adenocarcinoma)	0	0		CVCL_6302
+BHP 2-7	human thyroid papillary carcinoma	TPC-1 (human thyroid papillary carcinoma)	0	0		CVCL_6283
+BHP 10-3	human thyroid papillary carcinoma	TPC-1 (human thyroid papillary carcinoma)	0	0		CVCL_6278
+K1	human thyroid papillary carcinoma	GLAG-66 (human thyroid papillary carcinoma)	1	1	thyroid	CVCL_2537
+MRO87	human thyroid follicular carcinoma	HT-29 (human colon adenocarcinoma)	0	0		CVCL_6310
+RPMI-6666	human Hodgkin lymphoma	B-lymphoblastoid cell line	0	0		CVCL_1665

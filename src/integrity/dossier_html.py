@@ -72,7 +72,7 @@ _CAT_HUMAN: dict[str, str] = {
     "blot_background_painted": "Painted Blot Background",
     "blot_background_cloned": "Cloned Blot Background",
     "blot_background_reuse": "Reused Blot Background",
-    "misidentified_cell_line": "ICLAC Misidentified Cell Line",
+    "misidentified_cell_line": "Misidentified Cell Line",
     "reagent_sequence_error": "Primer / Probe Sequence Error",
     "numerical_inconsistency": "Numerical Inconsistency",
     "statistical_inconsistency": "Statistical p-Value Mismatch",

@@ -165,6 +165,7 @@ class CellLine:
     regex: re.Pattern
     strict_context: bool = False
     needs_word: str = ""  # a word the paper must contain (lower case) for the name to count
+    cellosaurus: str = ""  # Cellosaurus accession of the record the entry is taken from
 
 
 @dataclass
@@ -252,11 +253,12 @@ def _cell_lines(name: str) -> list[CellLine]:
         case_sensitive = len(parts) > 3 and parts[3].strip() == "1"
         strict_ctx = len(parts) > 4 and parts[4].strip() == "1"
         needs_word = parts[5].strip().lower() if len(parts) > 5 else ""
+        accession = parts[6].strip() if len(parts) > 6 else ""
         # Allow optional hyphen/space variation (e.g. BEL-7402 / BEL7402 / BEL 7402) for multi-part names
         escaped = re.escape(cname).replace(r"\-", r"[\-\s]?").replace(r"\ ", r"[\-\s]+")
         pat = rf"(?<![A-Za-z0-9]){escaped}(?![A-Za-z0-9])"
         flags = 0 if case_sensitive else re.I
-        out.append(CellLine(cname, claimed, authentic, re.compile(pat, flags), strict_ctx, needs_word))
+        out.append(CellLine(cname, claimed, authentic, re.compile(pat, flags), strict_ctx, needs_word, accession))
     return out
 
 

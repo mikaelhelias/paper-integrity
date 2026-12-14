@@ -39,7 +39,7 @@ them. Online lookups and external model calls are optional. See
 | Text and tables shared between papers | In a review database, body paragraphs (bottom-k MinHash over 7-word shingles) and multi-column decimal table rows are fingerprinted and compared across works, ignoring boilerplate shared across many papers |
 | Edited backgrounds | Straight steps in the smooth background of blots and gels, which real backgrounds do not show: lanes spliced together without a mark, or an area pasted or painted over (stepping into it and back out) |
 | Composed blot images | For single blot images, as vendors show them on product pages: one background texture under different bands in several images of a review collection, background noise repeated within an image, and patches without any grain beside grainy membrane, as painting leaves them. Each is shown with the grey levels narrowed around the membrane's tone |
-| Misidentified cell lines | Cross-contaminated or misidentified cell lines listed in the ICLAC Register (e.g. HeLa contaminants such as `HEp-2`, `BEL-7402`, `SMMC-7721`, `Chang liver`) used in biomedical body text (excluding references), downgraded to informational when the text acknowledges misidentification |
+| Misidentified cell lines | Cross-contaminated or misidentified cell lines recorded in [Cellosaurus](https://www.cellosaurus.org) (CC BY 4.0; all are in the ICLAC Register) (e.g. HeLa contaminants such as `HEp-2`, `BEL-7402`, `SMMC-7721`, `Chang liver`) used in biomedical body text (excluding references), downgraded to informational when the text acknowledges misidentification |
 | Biomedical nucleotide reagents | Extracts 18–35 nt PCR primer, siRNA and shRNA sequences and flags identical sequences (or exact reverse complements) assigned to different targets, identical Forward/Reverse primers for one target, or invalid 5'-3' nucleotide strings |
 | Statistical and numerical consistency | Verifies reported test statistics (`t`, `F`, `r`, `chi²`, `z`) against their `p`-values (accounting for rounding intervals, one-tailed tests, and multiple-comparison adjustments), checks small-`N` integer/Likert-scale means (GRIM), `k/N (%)` proportion arithmetic, and identical multi-column decimal rows repeated across distinct tables |
 | PRNG / synthetic data signatures | Screens numeric series from PDF/SVG vector graphics (line plots, scatter plots, bar charts), manuscript tables, and Source Data spreadsheets (`.xlsx`, `.csv`, `.tsv`) affine-invariantly (plus linear-detrended residuals, lognormal, cumsum, and sorted modes) against deterministic PRNG outputs (NumPy MT19937/PCG64, Python `random`, R `set.seed` MT19937, MATLAB Ziggurat `randn`/`rand`/`norminv`, PyTorch CPU `rand`/`randn`) across ~1,115 common default seeds, downgrading disclosed simulation/synthetic contexts and filtering strip-plot x-jitter |
@@ -214,7 +214,7 @@ the input each works on and what it uses.
 | `shared-blot-backgrounds` | one blot background under different bands in a review collection (web pages and image files) |
 | `cross-paper-text` | near-identical paragraphs or multi-column decimal table rows in two papers of a review collection |
 | `cross-paper-values` | exact measured results (read counts, library yields, genome sizes, percentages) that two papers of a review collection both report for different subjects |
-| `cell-lines` | known misidentified or cross-contaminated cell lines (ICLAC Register) in biomedical text |
+| `cell-lines` | known misidentified or cross-contaminated cell lines (from Cellosaurus) in biomedical text |
 | `reagents` | PCR primer, siRNA and shRNA sequence collisions, identical F/R primers, and invalid 5'-3' sequences |
 | `statistics` | statistical (`t`, `F`, `r`, `chi²`, `z` vs `p`) and numerical (GRIM, `k/N (%)`, repeated table rows) inconsistencies |
 | `prng-data` | plotted, tabulated, or spreadsheet numeric series matching deterministic PRNG outputs (NumPy, Python, R, MATLAB Ziggurat/rand/norminv, PyTorch CPU) on common seeds |
@@ -567,4 +567,4 @@ Copyright (C) 2026 Mikael Elias
 
 Released under the [GNU Affero General Public License](LICENSE), version 3 or
 later (`AGPL-3.0-or-later`). See [third-party resources](THIRD_PARTY_NOTICES.md)
-for optional data and models.
+for the bundled cell-line data (Cellosaurus, CC BY 4.0) and for optional data and models.

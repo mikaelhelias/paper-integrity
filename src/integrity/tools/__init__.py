@@ -352,7 +352,7 @@ TOOLS: dict[str, Tool] = {t.name: t for t in [
          "paper's own species, whole-run totals, and values given by many papers are left out.",
          "1", ("values_reused_across_papers",), _cross_paper_values, needs=("collection",)),
     Tool("cell-lines", "Misidentified cell lines",
-         "Known cross-contaminated or misidentified cell lines from the ICLAC Register (e.g. HeLa contaminants "
+         "Known cross-contaminated or misidentified cell lines recorded in Cellosaurus (e.g. HeLa contaminants "
          "such as HEp-2, BEL-7402, SMMC-7721, Chang liver) used in biomedical text without saying that the line is "
          "misidentified.",
          "2", ("misidentified_cell_line",), _cell_lines),

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Tests for Priority 1 & 2 relevance features:
 - DOCX manuscript parser (text, tables, hidden runs, comments, metadata, embedded images, security)
-- ICLAC misidentified cell-line detector
+- Misidentified cell-line detector
 - Caption-aware image-duplication filtering
 - Statistical and numerical consistency detector (statcheck, GRIM, k/N ratios, duplicate table rows)
 """
@@ -131,7 +131,7 @@ def test_docx_rejects_xxe_entity_and_corrupt_zip(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# 2. ICLAC misidentified cell-line detector
+# 2. Misidentified cell-line detector
 # ---------------------------------------------------------------------------
 
 
