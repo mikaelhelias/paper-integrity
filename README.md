@@ -1,8 +1,11 @@
-# integrity
+# paper-integrity
 
 Screen research manuscripts for issues that merit closer review. Each finding
 includes the evidence and its location so a reviewer can check the original
 context. A flag alone cannot establish misconduct or intent.
+
+The `paper-integrity` package installs the `integrity` command and the
+`integrity` Python module.
 
 ## Quick start
 

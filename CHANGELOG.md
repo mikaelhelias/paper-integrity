@@ -4,6 +4,9 @@ All notable changes to `integrity` are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- The distribution is named `paper-integrity`; the command and the Python module are still `integrity`.
+
 ### Added
 - **Company web sites** (`integrity harvest web`, optional `web` extra): a Scrapy crawl of vendor product pages that keeps figures as served, follows robots.txt and crawl delays, respects vendors' terms through a registry (`--list-sites`), and passes linked posters and application notes to the paper checks.
 - **Company papers** (`integrity harvest company`): open-access papers by a company's researchers, by name, OpenAlex ID or ROR ID.
