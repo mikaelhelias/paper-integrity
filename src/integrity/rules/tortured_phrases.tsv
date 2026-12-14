@@ -1,4 +1,6 @@
 # Seed list of tortured phrases: paraphrasing-tool substitutions for established terms.
+# Tortured phrases were described by Cabanac, Labbé and Magazinov (2021, arXiv:2107.06751). Most entries are
+# also among the fingerprints of their Problematic Paper Screener (https://dbrech.irit.fr/pls/apex/f?p=9999).
 # Format: tortured phrase<TAB>established term. Lines starting with # are ignored.
 # Matching ignores case and punctuation, and accepts a plural on the last word.
 # A larger list can be added at run time with --phrases FILE (same format).

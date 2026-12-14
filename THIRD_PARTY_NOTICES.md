@@ -45,6 +45,11 @@ assuming a 13.5% edited share in 2024. It retains words with at least 20
 occurrences in 2021 and a log frequency ratio of at least one. These estimates
 depend on the corpus and may transfer poorly across disciplines.
 
+Study: Kobak D, González-Márquez R, Horvát EÁ, Lause J (2025). Delving into
+LLM-assisted writing in biomedical publications through excess vocabulary.
+*Science Advances* 11(27):eadt3813.
+doi:[10.1126/sciadv.adt3813](https://doi.org/10.1126/sciadv.adt3813).
+
 ## Signed JPEG integration test
 
 With the `images` extra installed, set `INTEGRITY_C2PA_SAMPLE` to the local path
@@ -58,4 +63,7 @@ The upstream project provides MIT and Apache-2.0 licensing options.
 `integrity models download` retrieves the
 [DINOv2-small ONNX model](https://huggingface.co/onnx-community/dinov2-small).
 See the [original model card](https://huggingface.co/facebook/dinov2-small)
-for model details and the Apache-2.0 licence.
+for model details and the Apache-2.0 licence. Model: Oquab M, Darcet T,
+Moutakanni T, et al. (2023). DINOv2: learning robust visual features without
+supervision. arXiv:2304.07193.
+doi:[10.48550/arXiv.2304.07193](https://doi.org/10.48550/arXiv.2304.07193).

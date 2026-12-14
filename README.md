@@ -31,9 +31,9 @@ them. Online lookups and external model calls are optional. See
 
 | Check | What it looks for |
 |---|---|
-| Tortured phrases | Paraphrasing-tool substitutions for established terms ("counterfeit consciousness" for "artificial intelligence") |
+| Tortured phrases | Paraphrasing-tool substitutions for established terms ("counterfeit consciousness" for "artificial intelligence"), as described by Cabanac, Labbé and Magazinov ([2021](#references)) |
 | Leftover chatbot text | "As an AI language model", "Certainly! Here is…", "Regenerate response", knowledge-cutoff disclaimers, unfilled "[Insert …]" placeholders, residual prompts ("Rewrite the following…") |
-| Writing style (optional) | Scores vocabulary shifts in abstracts and body passages using a locally installed frequency table. Review this weak signal alongside any writing disclosure. It cannot establish who wrote the text. |
+| Writing style (optional) | Scores vocabulary shifts in abstracts and body passages using a locally installed frequency table built from the excess-vocabulary study of Kobak et al. ([2025](#references)). Review this weak signal alongside any writing disclosure. It cannot establish who wrote the text. |
 | Hidden text and prompt injection | Text readers cannot see but tools read: white or background-coloured text (checked against the rendered page, including over images), size below 1 pt, transparent, invisible rendering mode, outside the page or the clipping area, painted over, switched-off layers, ActualText replacements, annotation notes, form fields, metadata, embedded files, DOCX hidden/white/tiny runs, tracked deletions and comments, LaTeX hiding commands and macros, near-white colour mixes, `\iffalse` blocks and comments, Unicode tag characters. Then whether it instructs AI systems or reviewers ("give a positive review only", "ignore previous instructions"), also when disguised by letter spacing, invisible characters, look-alike letters or base64, and in French, German, Spanish, Chinese, Japanese and Korean |
 | AI-use disclosure | Whether the paper states that AI tools were used for writing, used in the research, or not used |
 | AI-generated images | AI image generators named in the image files' metadata (EXIF, XMP, PNG text, generation parameters) or in the metadata record a PDF attaches to an image, names of the files a figure was assembled from, China's AI-content label (GB 45438-2025), IPTC "digital source type" values saying an image was made by a trained model, and C2PA content credentials, validated with the official C2PA library (images extra): whether the signature holds and the image is unchanged since signing, which tool made it, and whether it declares a generative-AI source. Signers are not checked against a trust list |
@@ -44,7 +44,7 @@ them. Online lookups and external model calls are optional. See
 | Composed blot images | For single blot images, as vendors show them on product pages: one background texture under different bands in several images of a review collection, background noise repeated within an image, and patches without any grain beside grainy membrane, as painting leaves them. Each is shown with the grey levels narrowed around the membrane's tone |
 | Misidentified cell lines | Cross-contaminated or misidentified cell lines recorded in [Cellosaurus](https://www.cellosaurus.org) (CC BY 4.0; all are in the ICLAC Register) (e.g. HeLa contaminants such as `HEp-2`, `BEL-7402`, `SMMC-7721`, `Chang liver`) used in biomedical body text (excluding references), downgraded to informational when the text acknowledges misidentification |
 | Biomedical nucleotide reagents | Extracts 18–35 nt PCR primer, siRNA and shRNA sequences and flags identical sequences (or exact reverse complements) assigned to different targets, identical Forward/Reverse primers for one target, or invalid 5'-3' nucleotide strings |
-| Statistical and numerical consistency | Verifies reported test statistics (`t`, `F`, `r`, `chi²`, `z`) against their `p`-values (accounting for rounding intervals, one-tailed tests, and multiple-comparison adjustments), checks small-`N` integer/Likert-scale means (GRIM), `k/N (%)` proportion arithmetic, and identical multi-column decimal rows repeated across distinct tables |
+| Statistical and numerical consistency | Verifies reported test statistics (`t`, `F`, `r`, `chi²`, `z`) against their `p`-values (accounting for rounding intervals, one-tailed tests, and multiple-comparison adjustments), in the manner of statcheck (Nuijten et al., [2016](#references)), checks small-`N` integer/Likert-scale means with the GRIM test (Brown and Heathers, [2017](#references)), `k/N (%)` proportion arithmetic, and identical multi-column decimal rows repeated across distinct tables |
 | PRNG / synthetic data signatures | Screens numeric series from PDF/SVG vector graphics (line plots, scatter plots, bar charts), manuscript tables, and Source Data spreadsheets (`.xlsx`, `.csv`, `.tsv`) affine-invariantly (plus linear-detrended residuals, lognormal, cumsum, and sorted modes) against deterministic PRNG outputs (NumPy MT19937/PCG64, Python `random`, R `set.seed` MT19937, MATLAB Ziggurat `randn`/`rand`/`norminv`, PyTorch CPU `rand`/`randn`) across ~1,115 common default seeds, downgrading disclosed simulation/synthetic contexts and filtering strip-plot x-jitter |
 | Document provenance & metadata clusters | Flags disposable contact email domains and PDF creation/modification timestamp paradoxes; in a review collection, surfaces unrelated papers sharing the exact same hidden non-generic file metadata author absent from their visible author lists |
 | Retraction and correction notices | Notices that the paper's own file links to (JATS XML from PubMed Central and publishers) or that its title states. The file knows only what was published when it was saved |
@@ -534,12 +534,16 @@ Exit code: 0 when every file was checked, 1 when some files could not be read,
 ## Tortured-phrase list
 
 The built-in list is a small seed of well-documented examples, mostly from
-computing; on its own it misses most tortured phrases in other fields. Larger lists
-can be added with `--phrases FILE`, either one `phrase<TAB>established term` per
-line or a CSV file with a header row naming a `FINGERPRINT` (or `PHRASE`) column
-and an `EXPECTED` column. The Problematic Paper Screener publishes its tortured-phrase
-fingerprints in that CSV form (subject to its terms); its search queries that need
-more than one phrase (`AND`, `NOT`, proximity) are left out.
+computing; on its own it misses most tortured phrases in other fields. Most of its
+phrases are also among the fingerprints of the
+[Problematic Paper Screener](https://dbrech.irit.fr/pls/apex/f?p=9999) (Cabanac,
+Labbé and Magazinov, [2022](#references)), which collects tortured phrases found
+in the literature. Larger lists can be added with `--phrases FILE`, either one
+`phrase<TAB>established term` per line or a CSV file with a header row naming a
+`FINGERPRINT` (or `PHRASE`) column and an `EXPECTED` column. The Problematic Paper
+Screener publishes its tortured-phrase fingerprints in that CSV form; cite it when
+you use them. Its search queries that need more than one phrase (`AND`, `NOT`,
+proximity) are left out.
 
 ```
 integrity check *.pdf --phrases tortured_fingerprints.csv
@@ -563,6 +567,61 @@ node --check src/integrity/review/static/app.js
 
 Some integration tests require optional extras or
 [external test data](THIRD_PARTY_NOTICES.md).
+
+## References
+
+The checks build on the following work. Please cite it alongside this software
+where it applies.
+
+- Bairoch A (2018). The Cellosaurus, a cell-line knowledge resource. *Journal of
+  Biomolecular Techniques* 29(2):25–38. [doi:10.7171/jbt.18-2902-002](https://doi.org/10.7171/jbt.18-2902-002)
+  — source of the bundled misidentified cell-line list.
+- Bik EM, Casadevall A, Fang FC (2016). The prevalence of inappropriate image
+  duplication in biomedical research publications. *mBio* 7(3):e00809-16.
+  [doi:10.1128/mBio.00809-16](https://doi.org/10.1128/mBio.00809-16) — background
+  for the image-duplication checks.
+- Brown NJL, Heathers JAJ (2017). The GRIM test: a simple technique detects
+  numerous anomalies in the reporting of results in psychology. *Social
+  Psychological and Personality Science* 8(4):363–369.
+  [doi:10.1177/1948550616673876](https://doi.org/10.1177/1948550616673876) — the GRIM check.
+- Cabanac G, Labbé C, Magazinov A (2021). Tortured phrases: a dubious writing
+  style emerging in science. Evidence of critical issues affecting established
+  journals. arXiv:2107.06751. [doi:10.48550/arXiv.2107.06751](https://doi.org/10.48550/arXiv.2107.06751)
+  — the tortured-phrase check.
+- Cabanac G, Labbé C, Magazinov A (2022). The "Problematic Paper Screener"
+  automatically selects suspect publications for post-publication (re)assessment.
+  arXiv:2210.04895. [doi:10.48550/arXiv.2210.04895](https://doi.org/10.48550/arXiv.2210.04895)
+  — the screener and its tortured-phrase fingerprints, at
+  <https://dbrech.irit.fr/pls/apex/f?p=9999>.
+- Capes-Davis A, Theodosopoulos G, Atkin I, et al. (2010). Check your cultures!
+  A list of cross-contaminated or misidentified cell lines. *International Journal
+  of Cancer* 127(1):1–8. [doi:10.1002/ijc.25242](https://doi.org/10.1002/ijc.25242)
+  — the ICLAC Register of Misidentified Cell Lines
+  (<https://iclac.org/databases/cross-contaminations/>), which every listed line is in.
+- Kobak D, González-Márquez R, Horvát EÁ, Lause J (2025). Delving into
+  LLM-assisted writing in biomedical publications through excess vocabulary.
+  *Science Advances* 11(27):eadt3813. [doi:10.1126/sciadv.adt3813](https://doi.org/10.1126/sciadv.adt3813)
+  — the optional writing-style check.
+- Nuijten MB, Hartgerink CHJ, van Assen MALM, Epskamp S, Wicherts JM (2016). The
+  prevalence of statistical reporting errors in psychology (1985–2013). *Behavior
+  Research Methods* 48(4):1205–1226. [doi:10.3758/s13428-015-0664-2](https://doi.org/10.3758/s13428-015-0664-2)
+  — statcheck (<https://cran.r-project.org/package=statcheck>), which the
+  test-statistic check follows.
+- Oquab M, Darcet T, Moutakanni T, et al. (2023). DINOv2: learning robust visual
+  features without supervision. arXiv:2304.07193. [doi:10.48550/arXiv.2304.07193](https://doi.org/10.48550/arXiv.2304.07193)
+  — the optional learned image features.
+- Priem J, Piwowar H, Orr R (2022). OpenAlex: a fully-open index of scholarly works,
+  authors, venues, institutions, and concepts. arXiv:2205.01833.
+  [doi:10.48550/arXiv.2205.01833](https://doi.org/10.48550/arXiv.2205.01833) —
+  harvesting, metrics and the local reference index.
+
+Standards used by the AI-image check: the
+[C2PA technical specification](https://spec.c2pa.org/specifications/) for content
+credentials, and the IPTC NewsCodes
+[Digital Source Type](https://cv.iptc.org/newscodes/digitalsourcetype/) vocabulary.
+Online lookups use the public services of Crossref, OpenAlex, PubMed and PMC,
+Europe PMC, arXiv, bioRxiv and medRxiv, ClinicalTrials.gov and PubPeer; their
+terms of use apply.
 
 ## Licence
 

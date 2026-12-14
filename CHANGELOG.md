@@ -6,6 +6,7 @@ All notable changes to `integrity` are documented in this file.
 
 ### Changed
 - The distribution is named `paper-integrity`; the command and the Python module are still `integrity`.
+- The README has a References section citing the work the checks build on, including the Problematic Paper Screener for the tortured-phrase list and its fingerprints.
 
 ### Added
 - **Company web sites** (`integrity harvest web`, optional `web` extra): a Scrapy crawl of vendor product pages that keeps figures as served, follows robots.txt and crawl delays, respects vendors' terms through a registry (`--list-sites`), and passes linked posters and application notes to the paper checks.
