@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Regression, security, concurrency, and review-server tests for audit fixes."""
+"""Regression, security, concurrency, and review-server tests: parsers, input limits, path and URL
+safety, network retries, the review server's headers, and concurrent use of the store."""
 from __future__ import annotations
 
 import gzip

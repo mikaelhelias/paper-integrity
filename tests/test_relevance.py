@@ -662,7 +662,7 @@ def test_review_ui_serves_calibration_clusters_and_new_renderers(tmp_path):
     assert "renderReagents" in js and "renderProvenanceCluster" in js and "renderPubPeer" in js
 
 
-def test_live_audit_regressions_ticks_significance_legends_appendix_and_html_title():
+def test_regressions_ticks_significance_legends_appendix_and_html_title():
     from integrity.detectors import leftover
     from integrity.parse.pdf import _title
 

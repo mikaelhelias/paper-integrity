@@ -19,7 +19,7 @@ integrity review papers/ --offline --db review.sqlite
 
 Replace the example paths with a local manuscript or a directory of papers.
 The review command opens a local interface. For batch processing, see the
-[screening and review workflow](docs/agentic-pipeline.md).
+[screening and review workflow](docs/workflow.md).
 
 **Keep review data private.** Reports, logs, evidence bundles and databases can
 include manuscript text, file paths, names, affiliations and reviewer notes.
@@ -396,7 +396,7 @@ integrity curate --db review.sqlite --out data/confirmed_issues --pubpeer
 integrity review --db data/confirmed_issues/issues.sqlite
 ```
 
-See the [workflow guide](docs/agentic-pipeline.md) for review criteria and export formats.
+See the [workflow guide](docs/workflow.md) for review criteria and export formats.
 
 ### Calibration and domain allowlists
 
