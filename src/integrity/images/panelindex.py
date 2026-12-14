@@ -11,6 +11,7 @@ Panels that recur in several papers are shared graphics and are not reported, no
 the first page (publisher marks)."""
 from __future__ import annotations
 
+import importlib
 import json
 import sqlite3
 import struct
@@ -27,7 +28,7 @@ from .ops import TRANSFORMS, box_blur3, correlation, phash, variants
 
 _cv2: Any
 try:
-    import cv2 as _cv2
+    _cv2 = importlib.import_module("cv2")
     _cv2.setNumThreads(1)
 except ImportError:
     _cv2 = None

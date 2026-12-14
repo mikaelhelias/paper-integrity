@@ -61,6 +61,49 @@ def test_image_shared_between_papers_is_reported_in_both(tmp_path):
     store.close()
 
 
+def test_papers_indexed_at_the_same_time_still_find_each_other(tmp_path, monkeypatch):
+    import hashlib
+    import threading
+
+    from integrity.harvest.run import replay_captured, worker_check_with_capture
+    from integrity.images import panelindex
+
+    a = texture(14)
+    store = Store(tmp_path / "review.sqlite")
+    paths = [paper(tmp_path / "a.pdf", "First paper", [a, texture(15)]),
+             paper(tmp_path / "b.pdf", "Second paper", [texture(16), a])]
+    # screened first, as harvest workers do; only the indexing runs at the same time
+    tools = ["image-duplication", "cross-paper-images"]
+    screened = [worker_check_with_capture(str(p), (), (), str(p), tools, None,
+                                          hashlib.sha256(p.read_bytes()).hexdigest(), False) for p in paths]
+
+    # Hold each comparison until the other paper has taken its snapshot too, if it can: two papers
+    # compared against the same snapshot would each miss the other's panels.
+    both_compared = threading.Barrier(2, timeout=1)
+    original = panelindex.find_candidate_hits
+
+    def wait_for_the_other(*args, **kwargs):
+        try:
+            both_compared.wait()
+        except threading.BrokenBarrierError:
+            pass
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(panelindex, "find_candidate_hits", wait_for_the_other)
+
+    def index(report, captured):
+        replay_captured(store, captured)
+        store.add_report(report)
+
+    threads = [threading.Thread(target=index, args=s) for s in screened]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    assert [len(shared(store, p["id"])[0]) for p in store.papers()] == [1, 1]
+    store.close()
+
+
 def test_unrelated_papers_and_files_of_one_work_are_not_linked(tmp_path):
     a, b, c, d = texture(21), texture(22), texture(23), texture(24)
     store = Store(tmp_path / "review.sqlite")

@@ -198,6 +198,7 @@ def test_embeddings_cross_panel_batching_and_provider_selection(monkeypatch):
     monkeypatch.setenv("INTEGRITY_ONNX_THREADS", "2")
     assert embeddings._onnx_threads() == 2
 
+    pytest.importorskip("cv2")  # panels are resized with OpenCV (the "learned" extra)
     # Verify _features_batch invokes _embed_inputs ONCE across all 4 panels instead of 4 separate calls
     calls: list[int] = []
 
@@ -250,8 +251,10 @@ def test_panelindex_incremental_cache_and_lru(tmp_path):
 
 
 def test_effective_workers_honours_env_cap(monkeypatch):
+    from integrity import bulk
     from integrity.bulk import effective_workers
 
+    monkeypatch.setattr(bulk.os, "cpu_count", lambda: 24)  # the same answer on any machine
     monkeypatch.delenv("INTEGRITY_MAX_WORKERS", raising=False)
     assert effective_workers(16, 100) == 16
     monkeypatch.setenv("INTEGRITY_MAX_WORKERS", "8")

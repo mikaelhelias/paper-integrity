@@ -8,13 +8,14 @@ over the picture, one object standing in it with next to nothing written beside 
 label on that object."""
 from __future__ import annotations
 
+import importlib
 from typing import Any
 
 import numpy as np
 
 _cv2: Any
 try:
-    import cv2 as _cv2
+    _cv2 = importlib.import_module("cv2")
     _cv2.setNumThreads(1)
 except ImportError:
     _cv2 = None

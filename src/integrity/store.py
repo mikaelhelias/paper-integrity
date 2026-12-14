@@ -194,6 +194,9 @@ class Store:
         # one connection for every thread of the review server: reads take the lock too, since
         # statements running at once on a shared connection can return each other's rows
         self._lock = threading.RLock()
+        # One paper's panels at a time: each comparison must see the panels committed before it,
+        # or two papers indexed at once would miss each other.
+        self._panel_lock = threading.Lock()
         self._db = sqlite3.connect(self.path, check_same_thread=False)
         self._db.row_factory = sqlite3.Row
         self._db.execute("PRAGMA journal_mode = WAL")
@@ -516,8 +519,13 @@ class Store:
 
     def index_panels(self, sha256: str, panels: list, work: str) -> None:
         """Compare a paper's image panels with those of the collection and keep them for later papers;
-        the stored reports of papers it shares images with are updated. Heavy CPU verification runs
-        outside the DB lock so concurrent HTTP requests and harvest workers are not stalled."""
+        the stored reports of papers it shares images with are updated. Papers are indexed one at a
+        time; the heavy CPU verification runs outside the DB lock so concurrent HTTP requests are not
+        stalled."""
+        with self._panel_lock:
+            self._index_panels(sha256, panels, work)
+
+    def _index_panels(self, sha256: str, panels: list, work: str) -> None:
         from .images.panelindex import find_candidate_hits, verify_hits
 
         if panels:

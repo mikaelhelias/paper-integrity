@@ -8,6 +8,7 @@ once; pairs of panels with enough matches get a rotation-scale-shift transform b
 Needs OpenCV (the `images` extra); without it, `find_overlaps` returns nothing."""
 from __future__ import annotations
 
+import importlib
 import math
 from collections.abc import Collection
 from dataclasses import dataclass
@@ -17,7 +18,7 @@ import numpy as np
 
 cv2: Any
 try:
-    import cv2
+    cv2 = importlib.import_module("cv2")
     cv2.setNumThreads(1)  # set once at import, never mutated concurrently from worker threads
 except ImportError:  # optional dependency
     cv2 = None

@@ -13,6 +13,7 @@ copy agrees on both, also when stretched, mirrored, turned or cut to fewer lanes
 Needs OpenCV (the `images` extra); without it, `find_copies` returns nothing."""
 from __future__ import annotations
 
+import importlib
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -22,7 +23,7 @@ from .ops import segments as _segments
 
 cv2: Any
 try:
-    import cv2
+    cv2 = importlib.import_module("cv2")
 except ImportError:  # optional dependency
     cv2 = None
 

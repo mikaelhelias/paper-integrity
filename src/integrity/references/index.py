@@ -18,12 +18,14 @@ OpenAlex ID, so a work that changed replaces its old record.
 from __future__ import annotations
 
 import gzip
+import importlib
 import json
 import multiprocessing
 import os
 import re
 import shutil
 import sqlite3
+import sys
 import tempfile
 import threading
 import time
@@ -46,7 +48,7 @@ try:  # optional speed-ups (extra "index"): about 2.5x faster JSON, faster gunzi
 except ImportError:  # pragma: no cover - exercised only without the extra
     _loads = json.loads
 try:
-    from isal import igzip as _gzip
+    _gzip = importlib.import_module("isal.igzip")
 except ImportError:  # pragma: no cover
     _gzip = gzip
 
@@ -339,7 +341,7 @@ class ReferenceIndex:
 def _lower_priority() -> None:
     """Run worker processes below normal priority so a build never slows other programs."""
     try:
-        if os.name == "nt":
+        if sys.platform == "win32":
             import ctypes
 
             ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(), 0x00004000)
@@ -354,7 +356,7 @@ def _lower_priority() -> None:
 def _pid_alive(pid: int) -> bool:
     if pid <= 0:
         return False
-    if os.name == "nt":
+    if sys.platform == "win32":
         import ctypes
 
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)

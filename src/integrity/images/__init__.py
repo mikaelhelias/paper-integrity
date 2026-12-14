@@ -2,6 +2,7 @@
 """Images of a paper: extraction from PDFs and LaTeX sources, grey-level copies for comparison."""
 from __future__ import annotations
 
+import importlib
 import logging
 import re
 from typing import Any
@@ -16,7 +17,7 @@ _log = logging.getLogger(__name__)
 
 _cv2: Any
 try:
-    import cv2 as _cv2
+    _cv2 = importlib.import_module("cv2")
     _cv2.setNumThreads(1)
 except ImportError:
     _cv2 = None

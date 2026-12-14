@@ -22,6 +22,7 @@ All notable changes to `integrity` are documented in this file.
 - **Retraction and correction notices** (`publication-notices`): reports that a paper was retracted, corrected or given an expression of concern when its own file says so; `integrity curate` takes the manuscript status from it.
 
 ### Fixed
+- **Images shared between papers**: two papers indexed at the same moment by parallel harvest workers no longer miss each other's panels; panels are now indexed one paper at a time.
 - **AI-generated images**: the metadata record a PDF attaches to an image is read, not only the metadata inside the image file. China's AI-content label (GB 45438-2025) and the names of the files a figure was assembled from are recognised.
 - **AI-use disclosure**: statements about AI and the paper's figures are read on their own, so a paper that used AI on a figure is no longer listed as declaring no AI use. A finding in the image metadata is set against what the authors state about their figures.
 - **Duplicate images**: commands warn when the filter for charts, plots and schematics is off because the learned-feature model or onnxruntime is missing, and each report records whether it was on (`drawing_filter` in the tool status).

@@ -8,6 +8,7 @@ Each photographic panel is scanned for vertical and horizontal runs of such step
 bands and other content. Edges of the panel itself and of drawn frames are not counted."""
 from __future__ import annotations
 
+import importlib
 from typing import Any
 
 import numpy as np
@@ -21,7 +22,7 @@ from .imagemeta import figure_location
 
 _cv2: Any
 try:
-    import cv2 as _cv2
+    _cv2 = importlib.import_module("cv2")
     _cv2.setNumThreads(1)
 except ImportError:
     _cv2 = None
